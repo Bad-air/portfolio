@@ -18,6 +18,7 @@
     document.querySelectorAll('.taches nav a').forEach(a => { const o = a.getAttribute('href') === p.a + '.html'; a.classList.toggle('ici', o); if (o) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current'); });
     scrollTo({ top: 0, behavior: 'instant' }); Page.monter(); Page.contenu(); Page.film();
     if (ancre && fichier !== 'index.html') { const e = document.getElementById(decodeURIComponent(ancre)); if (e) e.scrollIntoView(); }
+    if (window.Stats) Stats.page(vue.endsWith(' verrou'));
     return true;
   };
   const aller = u => {
@@ -37,5 +38,5 @@
   });
   addEventListener('popstate', () => { const [f, a] = lire(); if (f !== ici || etat(f, a) !== vue) montrer(f, a); });
   addEventListener('keydown', e => { if (e.key === 'Enter' && vue.endsWith(' verrou') && !e.target.closest('a,button')) entrer(); });
-  const [f, a] = lire(); if (f !== ici) addEventListener('DOMContentLoaded', () => montrer(f, a));
+  const [f, a] = lire(); if (f !== ici) addEventListener('DOMContentLoaded', () => montrer(f, a)); else if (window.Stats) Stats.page(vue.endsWith(' verrou'));
 })();
